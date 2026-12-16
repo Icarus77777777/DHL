@@ -2,61 +2,29 @@
 <html lang="de">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>DHL • Zusteller-Simulator | Neustadt</title>
-    <link rel="stylesheet" href="./style.css" />
-    <script type="importmap">
-      {
-        "imports": {
-          "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
-        }
-      }
-    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Neustadt • Paketzusteller</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <canvas id="world"></canvas>
-    <section id="hud" hidden>
-      <div id="task" class="panel"></div>
-      <div id="money" class="panel"></div>
+    <canvas id="view"></canvas>
+    <div id="hud" hidden>
+      <aside id="rain" hidden></aside>
+      <aside id="laser" hidden></aside>
+      <div id="status"></div>
+      <div id="target"></div>
       <div id="dot"></div>
-      <div id="energy">
-        <small>Ausdauer</small>
-        <div id="bar"></div>
-      </div>
-      <div id="action"></div>
-      <div id="dash" class="panel"></div>
+      <div id="marker"></div>
+      <div id="prompt"></div>
+      <div id="hint"></div>
       <div id="device"></div>
-      <div id="laser" hidden></div>
-      <div id="toast" hidden></div>
-    </section>
-    <section id="menu">
-      <div class="brand">
-        <div class="logo">DHL</div>
-        Paketzentrum &nbsp; / &nbsp; Neustadt
-      </div>
-      <main>
-        <div class="eyebrow" id="shift">● &nbsp; Frühschicht &nbsp; / &nbsp; 07.00 – 15.00</div>
-        <h1>ZUSTELLER<br /><em>SIMULATOR</em></h1>
-        <p id="intro">Sechs Pakete. Eine Schicht.<br />Belade den Transporter und fahr deine Tour.</p>
-        <button id="start" disabled>Stadt wird geladen …</button>
-      </main>
-      <div class="help">
-        <span><kbd>W A S D</kbd> Bewegung</span><span><kbd>Space</kbd> Sprint</span
-        ><span><kbd>F</kbd> Aktion</span><span><kbd>Shift</kbd> MDE</span><span><kbd>Klick</kbd> Scan</span
-        ><span><kbd>Q E</kbd> Blinker</span><span><kbd>X</kbd> Warnblinker</span
-        ><span><kbd>Esc</kbd> Pause</span>
-      </div>
-    </section>
-    <section id="veil" hidden><article id="dialog"></article></section>
-    <div id="flash" hidden></div>
-    <script>
-      setTimeout(() => {
-        if (document.querySelector("#start").disabled)
-          document.querySelector("#intro").innerText =
-            "Start verzögert. Bitte WebGL und Zugriff auf cdn.jsdelivr.net prüfen.";
-      }, 16000);
-    </script>
-    <script type="module" src="./js/main.js"></script>
+      <div id="instruments"></div>
+      <canvas id="map" width="300" height="300"></canvas>
+      <div id="toast"></div>
+    </div>
+    <main id="menu"></main>
+    <div id="warning"></div>
+    <script type="module" src="game.js"></script>
   </body>
 </html>
