@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Neustadt • Paketzusteller</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+    <div id="hud" hidden>
+      <aside id="rain" hidden></aside>
+      <aside id="laser" hidden></aside>
+      <div id="status"></div>
+      <div id="target"></div>
+      <div id="dot"></div>
+      <div id="marker"></div>
+      <div id="prompt"></div>
+      <div id="hint"></div>
+      <div id="device"></div>
+      <div id="instruments"></div>
+      <canvas id="map" width="300" height="300"></canvas>
+      <div id="toast"></div>
+    </div>
+    <main id="menu"></main>
+    <div id="warning"></div>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>
